@@ -546,54 +546,6 @@ h2::after {
   margin: 0 0 10px;
 }
 
-/* ---------- LOOKS E PEÇAS QUE COMBINAM ---------- */
-
-.looks {
-  margin-top: 34px;
-  padding-top: 6px;
-}
-
-.looks h2 {
-  font-size: 1.9rem;
-}
-
-.lgrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 230px));
-  justify-content: center;
-  gap: 22px;
-}
-
-.look .photo {
-  aspect-ratio: 4/5;
-}
-
-.look p {
-  margin: 8px 4px 0;
-  text-align: center;
-  font-size: .76rem;
-  color: var(--muted);
-}
-
-.look h3 {
-  font-size: 1.4rem;
-  margin: 10px 0 0;
-  text-align: center;
-  line-height: 1.2;
-}
-
-.look a {
-  color: var(--text);
-}
-
-.combina {
-  margin-top: 30px;
-}
-
-.combina h2 {
-  font-size: 1.9rem;
-}
-
 /* ---------- CARRINHO ---------- */
 
 .cart {
