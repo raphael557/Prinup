@@ -83,7 +83,7 @@
 <footer><span class="script">Prinup</span>© 2026 · Feito com carinho 💙</footer>
 
 <script>
-// Estes dados virão da planilha do Google no futuro (abas "Peças" e "Looks"). Por enquanto são só exemplos.
+// Estes dados virão da planilha do Google no futuro (aba "Peças"). Por enquanto são só exemplos.
 const PECAS=[
   {id:"P001",nome:"Vestido midi floral",cat:"Vestidos",tam:"M",preco:89.9,disp:true,novo:true,fotos:3,desc:"Algodão leve com estampa floral, ótimo estado."},
   {id:"P002",nome:"Blusa de seda off-white",cat:"Blusas",tam:"P",preco:59.9,disp:true,novo:true,fotos:2,desc:"Seda pura, sem marcas de uso."},
@@ -91,11 +91,6 @@ const PECAS=[
   {id:"P004",nome:"Saia plissada azul",cat:"Saias",tam:"M",preco:64.9,disp:true,novo:false,fotos:2,desc:"Plissado delicado, cai muito bem."},
   {id:"P005",nome:"Blazer estruturado",cat:"Blazers",tam:"G",preco:119.9,disp:false,novo:true,fotos:2,desc:"Ombros marcados, forrado."},
   {id:"P006",nome:"Vestido longo canelado",cat:"Vestidos",tam:"P",preco:99.9,disp:true,novo:true,fotos:3,desc:"Tecido canelado com ótimo caimento."}
-];
-const LOOKS=[
-  {id:"L001",legenda:"Look de domingo",pecas:["P001","P003"]},
-  {id:"L002",legenda:"Elegância casual",pecas:["P002","P003"]},
-  {id:"L003",legenda:"Blazer e floral",pecas:["P001","P005"]}
 ];
 // Estoque por tamanho (virá das colunas de tamanho da planilha). Peça única = 1 no tamanho.
 const EST={P001:{M:1},P002:{P:1,M:2},P003:{"38":1,"40":2},P004:{M:3,G:1},P005:{},P006:{P:1}};
@@ -178,9 +173,6 @@ function destaques(){
 
 function renderPeca(p){
   const el=document.getElementById("v-peca");
-  // Só mostra looks em que TODAS as peças ainda estão disponíveis
-  const looks=LOOKS.filter(l=>l.pecas.includes(p.id)&&l.pecas.every(id=>byId(id)&&byId(id).disp));
-  const outras=[...new Set(looks.flatMap(l=>l.pecas).filter(id=>id!==p.id))].map(byId);
   const thumbs=[...Array(p.fotos).keys()].map(i=>'<button class="thumb'+(i?'':' on')+'" data-i="'+i+'" aria-label="Foto '+(i+1)+'" style="background:'+dots+TINTS[i%4]+'"></button>').join("");
   const n=tot(p),ks=Object.keys(p.est).filter(k=>p.est[k]>0);
   const buy=p.disp?'<button class="cta addbtn" style="cursor:pointer;font-family:inherit">Adicionar ao carrinho</button>':'<span class="cta off">Peça vendida</span>';
@@ -193,18 +185,8 @@ function renderPeca(p){
     sizesHtml+'<div class="inl">'+buy+'</div>'+
     (p.disp?'':'<p class="pdesc" style="margin-top:14px">Esta peça já encontrou um novo lar 💙 Veja outras na <a href="#pecas">vitrine</a>.</p>')+
     '</div></div>';
-  if(looks.length){
-    h+='<div class="looks"><h2 class="script">Inspirações de looks</h2><p class="sub">Combinações com peças que ainda estão disponíveis.</p><div class="lgrid">'+
-      looks.map((l,i)=>'<div class="look"><div class="photo" style="background:'+dots+'linear-gradient(160deg,'+TINTS[(i+1)%4]+',#f1f8fd)">foto do look</div><h3 class="script">'+esc(l.legenda)+'</h3><p>Com: '+
-      l.pecas.map(id=>id===p.id?'esta peça':'<a href="'+href(byId(id))+'">'+esc(byId(id).nome)+'</a>').join(" + ")+'</p></div>').join("")+'</div></div>';
-  }
-  if(outras.length){
-    h+='<div class="combina"><h2 class="script">Peças que combinam</h2><div class="grid" id="comb"></div></div>';
-  }
   h+='<div class="stick"><div><div class="meta" style="margin:0">'+esc(p.nome)+'</div><b>'+fmt(p.preco)+'</b></div>'+buy+'</div></div>';
   el.innerHTML=h;ligaCompra(el,p);
-  const c=el.querySelector("#comb");
-  if(c)outras.forEach(o=>c.appendChild(card(o)));
   el.querySelectorAll(".thumb").forEach(t=>t.onclick=()=>{
     const i=+t.dataset.i;
     el.querySelectorAll(".thumb").forEach(x=>x.classList.toggle("on",x===t));
